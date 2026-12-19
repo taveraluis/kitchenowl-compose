@@ -1,0 +1,13 @@
+services:
+  kitchenowl:
+    image: tombursch/kitchenowl@sha256:e7526a4df44c779dfd70da6e46d9ec77b2d934fbafd1e7ebbcab75e4d49d8ac1
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:8080:8080"
+    environment:
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?required}
+      OPEN_REGISTRATION: "false"
+    volumes:
+      - data:/data
+volumes:
+  data:
